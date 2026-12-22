@@ -1,9 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Geist_Mono, Instrument_Sans } from "next/font/google";
 import { ChatWidget } from "@/components/ChatWidget";
 import { Header } from "@/components/Header";
 import { MotionProvider } from "@/components/Motion";
 import { profile } from "@/content/profile";
+import { captureInstallPrompt } from "@/lib/install";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -17,8 +18,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: title, template: `%s | ${profile.name}` },
   description: profile.intro,
+  appleWebApp: { capable: true, title: profile.name, statusBarStyle: "black" },
   openGraph: { title, description: profile.intro, type: "website" },
 };
+
+export const viewport: Viewport = { themeColor: "#10131a" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -28,6 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${heading.variable} ${body.variable} ${code.variable} antialiased`}
     >
       <body className="font-sans">
+        <script dangerouslySetInnerHTML={{ __html: captureInstallPrompt }} />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-amber focus:px-4 focus:py-2 focus:text-ink"
